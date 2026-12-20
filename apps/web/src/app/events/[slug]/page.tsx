@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { publicHost } from '@/lib/sites';
 import { notFound } from 'next/navigation';
-import { Cormorant_Garamond, Jost } from 'next/font/google';
+import localFont from 'next/font/local';
 import { supabaseAdmin } from '@/lib/supabase';
 import { appendUtm, getOrCreateTrackedLink } from '@/lib/links';
 import { AnnieMayChromeV2 } from '@/components/anniemay/AnnieMaySiteV2';
@@ -10,8 +10,15 @@ import AnnieMayEventArticle from '@/components/anniemay/AnnieMayEventArticle';
 
 export const revalidate = 300;
 
-const serif = Cormorant_Garamond({ subsets: ['latin'], weight: ['300', '400', '500'], style: ['normal', 'italic'], variable: '--ev-serif' });
-const sans = Jost({ subsets: ['latin'], weight: ['300', '400', '500'], variable: '--ev-sans' });
+const serif = localFont({
+  src: [
+    { path: '../../../fonts/CormorantGaramond-Regular.woff2', weight: '300 600', style: 'normal' },
+    { path: '../../../fonts/CormorantGaramond-Italic.woff2', weight: '300 600', style: 'italic' },
+  ],
+  display: 'swap',
+  variable: '--ev-serif',
+});
+const sans = localFont({ src: '../../../fonts/Jost-Regular.woff2', weight: '300 500', display: 'swap', variable: '--ev-sans' });
 
 interface PageContent {
   headline: string;

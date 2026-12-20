@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Cormorant_Garamond, Jost } from 'next/font/google';
+import localFont from 'next/font/local';
 import { supabaseAdmin } from '@/lib/supabase';
 import { propertyMeta } from '@/lib/properties';
 import { getOrCreateTrackedLink } from '@/lib/links';
 
 export const revalidate = 120;
 
-const serif = Cormorant_Garamond({ subsets: ['latin'], weight: ['300', '400', '500'], variable: '--l-serif' });
-const sans = Jost({ subsets: ['latin'], weight: ['300', '400', '500'], variable: '--l-sans' });
+const serif = localFont({ src: '../../../fonts/CormorantGaramond-Regular.woff2', weight: '300 600', display: 'swap', variable: '--l-serif' });
+const sans = localFont({ src: '../../../fonts/Jost-Regular.woff2', weight: '300 500', display: 'swap', variable: '--l-sans' });
 
 export async function generateMetadata({ params }: { params: Promise<{ property: string }> }): Promise<Metadata> {
   const { property } = await params;

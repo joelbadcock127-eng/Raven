@@ -1,12 +1,9 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['300', '400', '500'],
-  variable: '--font-inter',
-});
+// Fonts are kept in src/fonts so builds never depend on Google Fonts answering
+const inter = localFont({ src: '../fonts/Inter-Regular.woff2', weight: '300 500', display: 'swap', variable: '--font-inter' });
 
 export const metadata: Metadata = {
   title: 'Decra — booking-generation platform',

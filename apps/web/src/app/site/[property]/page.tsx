@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Cormorant_Garamond, Jost, Fraunces, Space_Grotesk, Quicksand } from 'next/font/google';
 import localFont from 'next/font/local';
 import { supabaseAdmin } from '@/lib/supabase';
 import { defaultTheme, type SitePageV2, type SiteTheme } from '@/lib/siteBuilder';
@@ -19,34 +18,28 @@ const amDisplay = localFont({
   display: 'swap',
   variable: '--font-am-display',
 });
-const amBody = Quicksand({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-am-body',
-});
+const amBody = localFont({ src: '../../../fonts/Quicksand-Regular.woff2', weight: '400 600', display: 'swap', variable: '--font-am-body' });
 
-const siteSerif = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
-  style: ['normal', 'italic'],
+// The other faces are also kept in src/fonts, so builds never depend on
+// Google Fonts answering
+const siteSerif = localFont({
+  src: [
+    { path: '../../../fonts/CormorantGaramond-Regular.woff2', weight: '300 600', style: 'normal' },
+    { path: '../../../fonts/CormorantGaramond-Italic.woff2', weight: '300 600', style: 'italic' },
+  ],
+  display: 'swap',
   variable: '--font-site-serif',
 });
-const siteSans = Jost({
-  subsets: ['latin'],
-  weight: ['300', '400', '500'],
-  variable: '--font-site-sans',
-});
-const siteDisplay = Fraunces({
-  subsets: ['latin'],
-  weight: ['300', '400', '500'],
-  style: ['normal', 'italic'],
+const siteSans = localFont({ src: '../../../fonts/Jost-Regular.woff2', weight: '300 500', display: 'swap', variable: '--font-site-sans' });
+const siteDisplay = localFont({
+  src: [
+    { path: '../../../fonts/Fraunces-Regular.woff2', weight: '300 500', style: 'normal' },
+    { path: '../../../fonts/Fraunces-Italic.woff2', weight: '300 500', style: 'italic' },
+  ],
+  display: 'swap',
   variable: '--font-site-display',
 });
-const siteGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  weight: ['300', '400', '500'],
-  variable: '--font-site-grotesk',
-});
+const siteGrotesk = localFont({ src: '../../../fonts/SpaceGrotesk-Regular.woff2', weight: '300 500', display: 'swap', variable: '--font-site-grotesk' });
 
 const NAMES: Record<string, string> = {
   'ten-fifty-bakers': 'Ten Fifty Bakers',
